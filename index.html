@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flamengo - Mengão 🏴‍☠️</title>
+    <style>
+        /* Reset básico e estilo global */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(145deg, #1a1a1a 0%, #2c2c2c 100%);
+            color: #eee;
+            line-height: 1.5;
+        }
+
+        /* Cabeçalho principal */
+        header {
+            background: #cc0a0a;
+            background: linear-gradient(135deg, #e00b0b, #8b0000);
+            padding: 2rem 1rem;
+            text-align: center;
+            border-bottom: 5px solid #ffd966;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            font-size: 3.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-shadow: 3px 3px 0 #5a0000;
+        }
+
+        .logo span {
+            font-size: 2rem;
+            display: inline-block;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .slogan {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-top: 0.5rem;
+            opacity: 0.9;
+        }
+
+        /* Barra de navegação */
+        nav {
+            background-color: #222;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            padding: 0.8rem;
+            border-bottom: 1px solid #cc0a0a;
+        }
+
+        nav a {
+            color: #ffd966;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            padding: 0.3rem 0.8rem;
+        }
+
+        nav a:hover {
+            color: #fff;
+            background-color: #cc0a0a;
+            border-radius: 30px;
+            transform: scale(1.05);
+        }
+
+        /* Container principal */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+
+        /* Seção hero (imagem e introdução) */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/CR_Flamengo_logo.png/600px-CR_Flamengo_logo.png');
+            background-size: 180px;
+            background-repeat: no-repeat;
+            background-position: 95% 20%;
+            background-color: #2a0606;
+            border-radius: 24px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+            border-left: 8px solid #ffd966;
+        }
+
+        .hero h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #ffd966;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 70%;
+        }
+
+        /* Cards de títulos */
+        .titulos {
+            background: #2a2a2a;
+            border-radius: 28px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .titulos h3 {
+            font-size: 1.8rem;
+            border-left: 6px solid #cc0a0a;
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+            color: #ffd966;
+        }
+
+        .card-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .card {
+            background: #1e1e1e;
+            border-radius: 20px;
+            padding: 1.2rem;
+            width: 200px;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border-bottom: 4px solid #cc0a0a;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 20px rgba(204,10,10,0.3);
+        }
+
+        .card h4 {
+            font-size: 2.5rem;
+            color: #ffd966;
+            margin-bottom: 0.5rem;
+        }
+
+        .card p {
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        /* Seção de ídolos / jogadores */
+        .idolos {
+            background: #1f1f1f;
+            border-radius: 28px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .idolos h3 {
+            font-size: 1.8rem;
+            border-left: 6px solid #cc0a0a;
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+            color: #ffd966;
+        }
+
+        .jogadores {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: space-around;
+        }
+
+        .jogador {
+            background: #2c2c2c;
+            border-radius: 18px;
+            padding: 1rem;
+            width: 180px;
+            text-align: center;
+            transition: 0.2s;
+        }
+
+        .jogador img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #cc0a0a;
+            margin-bottom: 0.8rem;
+            background: #ddd;
+        }
+
+        /* Placeholder para imagens que não carregarem - usaremos emojis ou texto alternativo */
+        .jogador .img-place {
+            width: 100px;
+            height: 100px;
+            background: #cc0a0a;
+            border-radius: 50%;
+            margin: 0 auto 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            border: 3px solid #ffd966;
+        }
+
+        .jogador h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .jogador p {
+            font-size: 0.85rem;
+            color: #bbb;
+        }
+
+        /* Curiosidades */
+        .curiosidades {
+            background: #2a2a2a;
+            border-radius: 28px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .curiosidades h3 {
+            font-size: 1.8rem;
+            border-left: 6px solid #cc0a0a;
+            padding-left: 1rem;
+            margin-bottom: 1rem;
+            color: #ffd966;
+        }
+
+        .curiosidades ul {
+            list-style: none;
+            padding-left: 1rem;
+        }
+
+        .curiosidades li {
+            margin: 0.8rem 0;
+            background: #1e1e1e;
+            padding: 0.6rem 1rem;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .curiosidades li::before {
+            content: "🏆";
+            font-size: 1.2rem;
+        }
+
+        /* Rodapé */
+        footer {
+            background: #111;
+            text-align: center;
+            padding: 1.8rem;
+            margin-top: 2rem;
+            border-top: 2px solid #cc0a0a;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        footer span {
+            color: #ffd966;
+            font-weight: bold;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .hero p {
+                max-width: 100%;
+            }
+            .hero {
+                background-position: 90% 30%;
+                background-size: 130px;
+            }
+            .logo {
+                font-size: 2.5rem;
+            }
+            nav {
+                gap: 1rem;
+            }
+            .card {
+                width: 160px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <span>🏴‍☠️</span> FLAMENGO <span>🔴⚫</span>
+    </div>
+    <div class="slogan">"Uma vez Flamengo, sempre Flamengo!"</div>
+</header>
+
+<nav>
+    <a href="#">Início</a>
+    <a href="#">História</a>
+    <a href="#">Títulos</a>
+    <a href="#">Ídolos</a>
+    <a href="#">Nação Rubro-Negra</a>
+</nav>
+
+<div class="container">
+    <!-- Seção hero -->
+    <div class="hero">
+        <h2>🔴⚫ Maior do Brasil ⚫🔴</h2>
+        <p>O Clube de Regatas do Flamengo é um dos clubes mais populares do mundo, com uma torcida apaixonada e uma história cheia de glórias. Campeão de tudo! Mengão é paixão nacional.</p>
+    </div>
+
+    <!-- Principais títulos -->
+    <div class="titulos">
+        <h3>🏆 GALERIA DE TÍTULOS 🏆</h3>
+        <div class="card-grid">
+            <div class="card">
+                <h4>🏆🏆🏆</h4>
+                <p>Mundial de Clubes<br> (1981)</p>
+            </div>
+            <div class="card">
+                <h4>🏆🏆</h4>
+                <p>Libertadores da América<br> (1981, 2019, 2022)</p>
+            </div>
+            <div class="card">
+                <h4>🏆🏆🏆🏆🏆🏆🏆🏆</h4>
+                <p>Brasileirão<br> (8 títulos)</p>
+            </div>
+            <div class="card">
+                <h4>🏆🏆🏆🏆</h4>
+                <p>Copa do Brasil<br> (4 títulos)</p>
+            </div>
+            <div class="card">
+                <h4>🏆🏆🏆🏆🏆🏆🏆</h4>
+                <p>Cariocas<br> (37+ títulos)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ídolos históricos -->
+    <div class="idolos">
+        <h3>🌟 ÍDOLOS ETERNOS 🌟</h3>
+        <div class="jogadores">
+            <div class="jogador">
+                <div class="img-place">⚽</div>
+                <h4>Zico</h4>
+                <p>"Galinho de Quintino"<br> Maior ídolo da história</p>
+            </div>
+            <div class="jogador">
+                <div class="img-place">🧤</div>
+                <h4>Júnior</h4>
+                <p>"Capitão" - Lateral/craque</p>
+            </div>
+            <div class="jogador">
+                <div class="img-place">🔥</div>
+                <h4>Adriano</h4>
+                <p>"Imperador" - Volta triunfal 2009</p>
+            </div>
+            <div class="jogador">
+                <div class="img-place">🎩</div>
+                <h4>Arrascaeta</h4>
+                <p>Craque uruguaio, genialidade</p>
+            </div>
+            <div class="jogador">
+                <div class="img-place">💪</div>
+                <h4>Gabigol</h4>
+                <p>Herói das Libertadores 2019/2022</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Curiosidades e momentos históricos -->
+    <div class="curiosidades">
+        <h3>📖 MOMENTOS & CURIOSIDADES</h3>
+        <ul>
+            <li>🔴⚫ Em 1981, o Flamengo de Zico conquistou o mundo ao vencer o Liverpool por 3 a 0 no Japão.</li>
+            <li>🏟️ Maior torcida do Brasil: mais de 40 milhões de torcedores espalhados pelo mundo!</li>
+            <li>🌟 Maracanã lotado é a casa do Mengão – recordes de público e emoção.</li>
+            <li>⚽ Em 2019, o Flamengo fez uma campanha histórica com Jorge Jesus, vencendo Brasileirão e Libertadores.</li>
+            <li>💪 A famosa "Nação Rubro-Negra" é conhecida por sua festa e apoio incondicional.</li>
+        </ul>
+    </div>
+
+    <!-- Pequeno destaque extra -->
+    <div style="background: #cc0a0a20; border-radius: 28px; padding: 1rem 1.5rem; text-align: center; border: 1px solid #cc0a0a;">
+        <p style="font-size: 1.1rem;"><strong>🏴‍☠️ #MENGÃO #CRF #MAIORDOBRASIL 🏴‍☠️</strong><br> 
+        "Flamengo sempre te amarei, onde estiver eu te amarei..."</p>
+    </div>
+</div>
+
+<footer>
+    <p>⚽ <span>Clube de Regatas do Flamengo</span> - Tradição, Raça e Amor Eterno ⚫🔴</p>
+    <p>Site oficial da Nação | Homenagem ao Mais Querido | © 2025 Mengão</p>
+</footer>
+
+</body>
+</html>
